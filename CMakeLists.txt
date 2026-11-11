@@ -30,12 +30,12 @@ message(STATUS "SCAPIX_JAVA_API: ${SCAPIX_JAVA_API}")
 add_library(scapix_java_api INTERFACE)
 add_library(scapix::java_api ALIAS scapix_java_api)
 
-target_include_directories(scapix_java_api INTERFACE platforms/${SCAPIX_JAVA_API})
+target_include_directories(scapix_java_api INTERFACE "platforms/${SCAPIX_JAVA_API}")
 
 find_package(ScapixJNI REQUIRED)
 target_link_libraries(scapix_java_api INTERFACE scapix::jni)
 
-file(GLOB_RECURSE java_api_sources CONFIGURE_DEPENDS platforms/${SCAPIX_JAVA_API}/scapix/java_api/*)
+file(GLOB_RECURSE java_api_sources CONFIGURE_DEPENDS "platforms/${SCAPIX_JAVA_API}/scapix/java_api/*")
 source_group(TREE "${CMAKE_CURRENT_SOURCE_DIR}/platforms/${SCAPIX_JAVA_API}/scapix/java_api" PREFIX "${SCAPIX_JAVA_API}" FILES ${java_api_sources})
 target_sources(scapix_java_api PRIVATE ${java_api_sources})
 
