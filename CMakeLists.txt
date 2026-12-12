@@ -32,7 +32,7 @@ add_library(scapix::java_api ALIAS scapix_java_api)
 
 target_include_directories(scapix_java_api INTERFACE "platforms/${SCAPIX_JAVA_API}")
 
-find_package(ScapixJNI REQUIRED)
+find_package(ScapixJNI 2.8.7 REQUIRED)
 target_link_libraries(scapix_java_api INTERFACE scapix::jni)
 
 file(GLOB_RECURSE java_api_sources CONFIGURE_DEPENDS "platforms/${SCAPIX_JAVA_API}/scapix/java_api/*")
