@@ -38,7 +38,3 @@ target_link_libraries(scapix_java_api INTERFACE scapix::jni)
 file(GLOB_RECURSE java_api_sources CONFIGURE_DEPENDS "platforms/${SCAPIX_JAVA_API}/scapix/java_api/*")
 source_group(TREE "${CMAKE_CURRENT_SOURCE_DIR}/platforms/${SCAPIX_JAVA_API}/scapix/java_api" PREFIX "${SCAPIX_JAVA_API}" FILES ${java_api_sources})
 target_sources(scapix_java_api PRIVATE ${java_api_sources})
-
-function(scapix_java_api_source_group)
-    scapix_jni_source_group()
-endfunction()
