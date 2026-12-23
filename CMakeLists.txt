@@ -2,6 +2,8 @@ cmake_minimum_required(VERSION 3.28...4.5)
 
 project(scapix-java-api VERSION 2.4.0 LANGUAGES CXX)
 
+find_package(ScapixJNI 2.9.0 REQUIRED)
+
 set(SCAPIX_JAVA_API "" CACHE STRING "Java platform (android-37, jdk-25, etc.) or path to generated headers (empty: select automatically)")
 
 set(platforms_dir "${CMAKE_CURRENT_SOURCE_DIR}/platforms")
@@ -19,12 +21,12 @@ else()
       set(version "${CMAKE_SYSTEM_VERSION}")
     endif()
   else()
-    find_package(Java REQUIRED COMPONENTS Development)
+    # JDK found by FindJNI (in scapix-jni): its JVM is linked. FindJava may find another JDK.
+
     set(prefix "jdk")
-    if(Java_VERSION_MAJOR EQUAL 1)
-      set(version "${Java_VERSION_MINOR}")
-    else()
-      set(version "${Java_VERSION_MAJOR}")
+    get_target_property(version scapix::jni SCAPIX_JNI_JDK_VERSION)
+    if(NOT version)
+      message(WARNING "SCAPIX_JAVA_API: unknown JDK version (JAVA_INCLUDE_PATH: ${JAVA_INCLUDE_PATH}), using latest platform. Set SCAPIX_JAVA_API to select another.")
     endif()
   endif()
 
@@ -41,14 +43,13 @@ endif()
 
 cmake_path(SET platform_dir NORMALIZE "${platform}")
 cmake_path(ABSOLUTE_PATH platform_dir BASE_DIRECTORY "${platforms_dir}")
+string(REGEX REPLACE "/$" "" platform_dir "${platform_dir}") # FILENAME is empty with trailing slash
 
 if(NOT IS_DIRECTORY "${platform_dir}/scapix/java_api")
   message(FATAL_ERROR "SCAPIX_JAVA_API: headers not found: ${platform_dir}/scapix/java_api")
 endif()
 
 message(STATUS "SCAPIX_JAVA_API: ${platform}")
-
-find_package(ScapixJNI 2.8.7 REQUIRED)
 
 add_library(scapix_java_api INTERFACE)
 add_library(scapix::java_api ALIAS scapix_java_api)
