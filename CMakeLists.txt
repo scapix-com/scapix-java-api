@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.28...4.5)
 
-project(scapix-java-api VERSION 2.4.0 LANGUAGES CXX)
+project(scapix-java-api VERSION 2.5.0 LANGUAGES CXX)
 
 find_package(ScapixJNI 2.9.0 REQUIRED)
 
@@ -96,7 +96,7 @@ function(scapix_java_headers)
   # Host tool: downloaded only if this function is used.
 
   if(NOT TARGET scapix::scapix_java)
-    find_package(ScapixJava REQUIRED)
+    find_package(ScapixJava 2.5.0 REQUIRED)
   endif()
 
   set(depends ${arg_DEPENDS})
